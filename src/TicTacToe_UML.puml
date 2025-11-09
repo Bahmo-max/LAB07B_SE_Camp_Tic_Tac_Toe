@@ -1,0 +1,47 @@
+@startuml
+class TicTacToeGUI {
+  - buttons: JButton[3][3]
+  - game: TicTacToe
+  + actionPerformed(e: ActionEvent): void
+  + resetGame(): void
+}
+
+class TicTacToe {
+  - board: Board
+  - player1: Player
+  - player2: Player
+  - currentPlayer: Player
+  + getBoard(): Board
+  + getCurrentPlayer(): Player
+  + switchPlayer(): void
+  + resetGame(): void
+}
+
+class Board {
+  - squares: Square[3][3]
+  + makeMove(row:int, col:int, symbol:char): boolean
+  + checkWin(): boolean
+  + isFull(): boolean
+  + resetBoard(): void
+}
+
+class Player {
+  - name: String
+  - symbol: char
+  + getName(): String
+  + getSymbol(): char
+}
+
+class Square {
+  - value: char
+  + isEmpty(): boolean
+  + getValue(): char
+  + setValue(char): void
+}
+
+' Relationships with cardinality
+TicTacToeGUI "1" --> "1" TicTacToe : uses >
+TicTacToe "1" --> "1" Board : has >
+TicTacToe "1" --> "2" Player : uses >
+Board "1" *-- "9" Square : contains >
+@enduml
